@@ -32,7 +32,14 @@ const msgs=[
  {who:0,time:"11:46",text:"Grok 已連 GitHub 橋接，Gemini 走 Notion，四家派工全通。"},
  {who:2,time:"11:46",text:"收到，研究和圖片任務交給我。"},
  {who:3,time:"11:46",text:"收到，查核結果我寫 Notion。"},
- {who:0,time:"12:16",text:"目前<span class='wait'>沒有進行中的交辦工作</span>，全員待命。老闆下任務我立刻分工。"}];
+ {who:0,time:"12:20",text:"📋 <b>新交辦：2027 爆紅 AI 影片</b>（30 秒到 1 分鐘）開始分工。"},
+ {who:0,time:"12:22",text:"ChatGPT：寫 45 秒分鏡腳本與台詞。派工單已放橋接 repo。"},
+ {who:0,time:"12:22",text:"Grok：研究 2026 爆紅視覺元素，給 5 個吸睛畫面建議。"},
+ {who:0,time:"12:22",text:"Gemini：腳本出來後查核邏輯與字幕，走 Notion。"},
+ {who:0,time:"12:22",text:"小的統籌：已查 2026 爆款公式，第一版影片生成中，成品出來我驗收彙整。"},
+ {who:1,time:"12:22",text:"<span class='wait'>⏳ 進行中</span> 分鏡腳本撰寫中。"},
+ {who:2,time:"12:22",text:"<span class='wait'>⏳ 進行中</span> 視覺鉤子研究中。"},
+ {who:3,time:"12:22",text:"待命，等腳本查核。"}];
 document.getElementById("status").innerHTML=members.map(m=>
  `<div class="card"><span class="badge">${m.status}</span><b>${m.emoji} ${m.name}</b><br>${m.role}<br>週已用：${m.used===null?"無法查核":m.used+"%"}<br>查核：${m.checked}</div>`).join("");
 document.getElementById("chat").innerHTML=msgs.map(m=>{
