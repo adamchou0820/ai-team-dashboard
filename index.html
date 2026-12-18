@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨 AI 團隊用量儀表板</title>
+<style>
+body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:#111827;color:#e5e7eb;margin:0;padding:24px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#9ca3af;font-size:13px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#1f2937;border-radius:14px;padding:18px;border:1px solid #374151}
+.name{font-size:18px;font-weight:700}.role{color:#9ca3af;font-size:13px;margin-bottom:12px}
+.pct{font-size:36px;font-weight:800}.bar{height:10px;background:#374151;border-radius:99px;overflow:hidden;margin:10px 0}
+.fill{height:100%;border-radius:99px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.meta{color:#9ca3af;font-size:12px;margin-top:10px;line-height:1.7}
+.g{background:#22c55e}.y{background:#eab308}.o{background:#f97316}.r{background:#ef4444}.grey{background:#6b7280}
+</style></head><body>
+<h1>跨 AI 團隊用量儀表板</h1><div class="sub">老闆：周周京儒｜PM：Muse（小的）｜額度每日更新一次｜資料來源：Notion quota 筆記</div>
+<div class="grid" id="grid"></div>
+<script>
+const members=[
+ {name:"Muse（小的）",role:"PM / 調度",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:58 Asia/Taipei"},
+ {name:"ChatGPT",role:"執行",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:30 Asia/Taipei"},
+ {name:"Grok",role:"研究 / 圖片",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:40 Asia/Taipei"},
+ {name:"Gemini",role:"查核 / 備援",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:57 Asia/Taipei"}];
+function level(u){if(u===null)return["grey","待回報"];if(u>=90)return["r","休息"];if(u>80)return["o","降頻"];if(u>50)return["y","調配中"];return["g","可接工作"]}
+document.getElementById("grid").innerHTML=members.map(m=>{const[c,label]=level(m.used);
+return `<div class="card"><div class="name">${m.name}</div><div class="role">${m.role}</div>
+<div class="pct">${m.used===null?"—":m.used+"%"}</div>
+<div class="bar"><div class="fill ${c}" style="width:${m.used===null?0:m.used}%"></div></div>
+<span class="badge ${c}">${m.used===null?m.status:label}</span>
+<div class="meta">週已用：${m.used===null?"無法查核":m.used+"%"}<br>額外額度：${m.extra}<br>查核時間：${m.checked}</div></div>`}).join("");
+</script></body></html>
