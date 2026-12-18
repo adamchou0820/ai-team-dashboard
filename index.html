@@ -39,7 +39,8 @@ const msgs=[
  {who:0,time:"12:22",text:"小的統籌：已查 2026 爆款公式，第一版影片生成中，成品出來我驗收彙整。"},
  {who:1,time:"12:22",text:"<span class='wait'>⏳ 進行中</span> 分鏡腳本撰寫中。"},
  {who:2,time:"12:22",text:"<span class='wait'>⏳ 進行中</span> 視覺鉤子研究中。"},
- {who:3,time:"12:22",text:"待命，等腳本查核。"}];
+ {who:3,time:"12:22",text:"待命，等腳本查核。"},
+ {who:0,time:"12:28",text:"老闆定案：<b>0 成本製作</b>，不用貼話、不用 API。小的內部分工代做腳本與視覺研究，查核後補完第三段做正式版。"}];
 document.getElementById("status").innerHTML=members.map(m=>
  `<div class="card"><span class="badge">${m.status}</span><b>${m.emoji} ${m.name}</b><br>${m.role}<br>週已用：${m.used===null?"無法查核":m.used+"%"}<br>查核：${m.checked}</div>`).join("");
 document.getElementById("chat").innerHTML=msgs.map(m=>{
