@@ -1,30 +1,36 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跨 AI 團隊用量儀表板</title>
+<title>跨 AI 團隊辦公室</title>
 <style>
-body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:#111827;color:#e5e7eb;margin:0;padding:24px}
-h1{font-size:22px;margin:0 0 4px}.sub{color:#9ca3af;font-size:13px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#1f2937;border-radius:14px;padding:18px;border:1px solid #374151}
-.name{font-size:18px;font-weight:700}.role{color:#9ca3af;font-size:13px;margin-bottom:12px}
-.pct{font-size:36px;font-weight:800}.bar{height:10px;background:#374151;border-radius:99px;overflow:hidden;margin:10px 0}
-.fill{height:100%;border-radius:99px}
-.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
-.meta{color:#9ca3af;font-size:12px;margin-top:10px;line-height:1.7}
-.g{background:#22c55e}.y{background:#eab308}.o{background:#f97316}.r{background:#ef4444}.grey{background:#6b7280}
+body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:linear-gradient(#1e293b,#0f172a);color:#e5e7eb;margin:0;padding:20px}
+h1{font-size:22px;margin:0}.sub{color:#94a3b8;font-size:13px;margin:4px 0 18px}
+.office{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.desk{background:#1f2937;border:1px solid #374151;border-radius:16px;padding:18px;text-align:center;position:relative;overflow:hidden}
+.avatar{font-size:64px;line-height:1.2}
+.working .avatar{animation:bob 1.2s ease-in-out infinite}
+.resting .avatar{animation:none;opacity:.75}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.screen{background:#0b1220;border-radius:8px;padding:8px;font-family:monospace;font-size:12px;color:#4ade80;min-height:34px;margin:10px 0}
+.resting .screen{color:#94a3b8}
+.name{font-weight:800;font-size:17px}.role{color:#94a3b8;font-size:13px}
+.badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:12px;font-weight:700;margin-top:8px}
+.g{background:#22c55e;color:#052e16}.grey{background:#6b7280;color:#fff}.y{background:#eab308;color:#422006}.o{background:#f97316;color:#431407}.r{background:#ef4444;color:#fff}
+.meta{color:#94a3b8;font-size:12px;margin-top:10px;line-height:1.7;text-align:left}
+.bar{height:8px;background:#374151;border-radius:99px;overflow:hidden;margin-top:8px}.fill{height:100%}
 </style></head><body>
-<h1>跨 AI 團隊用量儀表板</h1><div class="sub">老闆：周周京儒｜PM：Muse（小的）｜額度每日更新一次｜資料來源：Notion quota 筆記</div>
-<div class="grid" id="grid"></div>
+<h1>🏢 跨 AI 團隊辦公室</h1><div class="sub">老闆：周周京儒｜額度每日更新｜資料來源：Notion quota 筆記</div>
+<div class="office" id="office"></div>
 <script>
 const members=[
- {name:"Muse（小的）",role:"PM / 調度",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:58 Asia/Taipei"},
- {name:"ChatGPT",role:"執行",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:30 Asia/Taipei"},
- {name:"Grok",role:"研究 / 圖片",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:40 Asia/Taipei"},
- {name:"Gemini",role:"查核 / 備援",used:null,extra:"無",status:"可接工作",checked:"2026-12-18 10:57 Asia/Taipei"}];
-function level(u){if(u===null)return["grey","待回報"];if(u>=90)return["r","休息"];if(u>80)return["o","降頻"];if(u>50)return["y","調配中"];return["g","可接工作"]}
-document.getElementById("grid").innerHTML=members.map(m=>{const[c,label]=level(m.used);
-return `<div class="card"><div class="name">${m.name}</div><div class="role">${m.role}</div>
-<div class="pct">${m.used===null?"—":m.used+"%"}</div>
-<div class="bar"><div class="fill ${c}" style="width:${m.used===null?0:m.used}%"></div></div>
-<span class="badge ${c}">${m.used===null?m.status:label}</span>
-<div class="meta">週已用：${m.used===null?"無法查核":m.used+"%"}<br>額外額度：${m.extra}<br>查核時間：${m.checked}</div></div>`}).join("");
+ {name:"Muse（小的）",role:"PM / 調度",emoji:"🐴",task:"拆任務、派工、驗收中",used:null,status:"可接工作",checked:"2026-12-18 10:58"},
+ {name:"ChatGPT",role:"執行",emoji:"🤖",task:"待命，等派工單",used:null,status:"可接工作",checked:"2026-12-18 11:25"},
+ {name:"Grok",role:"研究 / 圖片",emoji:"🚀",task:"待命，等研究任務",used:null,status:"可接工作",checked:"2026-12-18 10:40"},
+ {name:"Gemini",role:"查核 / 備援",emoji:"♊",task:"待命，等查核任務",used:null,status:"可接工作",checked:"2026-12-18 10:57"}];
+function state(m){if(m.used!==null&&m.used>=90)return["resting","r","休息中 💤"];if(m.used!==null&&m.used>80)return["resting","o","降頻休息"];if(m.used!==null&&m.used>50)return["working","y","工作中（調配）"];return["working","g",m.status]}
+document.getElementById("office").innerHTML=members.map(m=>{const[cls,c,label]=state(m);
+return `<div class="desk ${cls}"><div class="avatar">${m.emoji}</div>
+<div class="name">${m.name}</div><div class="role">${m.role}</div>
+<div class="screen">${cls==="working"?"💻 "+m.task:"☕ 休息區，喝咖啡中"}</div>
+<span class="badge ${c}">${label}</span>
+<div class="meta">週已用：${m.used===null?"無法查核":m.used+"%"}<div class="bar"><div class="fill" style="width:${m.used||0}%;background:#22c55e"></div></div>
+查核時間：${m.checked} Asia/Taipei</div></div>`}).join("");
 </script></body></html>
