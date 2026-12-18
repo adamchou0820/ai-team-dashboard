@@ -1,73 +1,77 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跨 AI 團隊辦公室</title>
+<title>跨 AI 團隊像素辦公室</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:#0f172a;color:#fff;margin:0;padding:14px}
-h1{font-size:20px;margin:0}.sub{color:#94a3b8;font-size:12px;margin:4px 0 12px}
-#office{position:relative;width:100%;max-width:980px;margin:auto;aspect-ratio:16/10;background:linear-gradient(#fde68a 0 18%,#f5d0a9 18% 100%);border:6px solid #78350f;border-radius:14px;overflow:hidden}
-.wall{position:absolute;inset:0 0 82% 0;background:linear-gradient(#bae6fd,#e0f2fe)}
-.win{position:absolute;top:3%;width:13%;height:13%;background:linear-gradient(#312e81,#7c3aed);border:4px solid #fff;border-radius:6px}
-.board{position:absolute;top:3%;right:3%;width:34%;height:15%;background:#fff;border:4px solid #475569;border-radius:8px;color:#334155;font-size:11px;padding:6px}
-.board b{color:#db2777}.note{display:inline-block;width:16%;height:38%;margin:2%;border-radius:3px}
-.room{position:absolute;border:3px dashed rgba(120,53,15,.45);border-radius:12px}
-.rlabel{position:absolute;bottom:4px;left:8px;background:#78350f;color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
-.desk{position:absolute;width:15%;height:7%;background:#92400e;border-radius:6px;box-shadow:0 4px 0 #78350f}
-.pc{position:absolute;width:34%;height:130%;left:33%;top:-120%;background:#111827;border:3px solid #374151;border-radius:4px;color:#4ade80;font-size:9px;padding:2px;overflow:hidden}
-.char{position:absolute;width:52px;text-align:center;transition:left 2.4s ease-in-out,top 2.4s ease-in-out;z-index:5}
-.face{font-size:38px;line-height:1;display:block}
-.working .face{animation:type .35s infinite alternate}
-.walking .face{animation:walk .3s infinite alternate}
-.chatting .face{animation:chat .8s infinite alternate}
-@keyframes type{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}
-@keyframes walk{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-5px) rotate(6deg)}}
-@keyframes chat{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-2px)}}
-.tag{background:#1d4ed8;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 7px;white-space:nowrap}
-.bubble{background:#fff;color:#111827;font-size:11px;border-radius:10px;padding:3px 7px;margin-bottom:3px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.plant{position:absolute;font-size:30px}.sofa{position:absolute;font-size:44px}
-.legend{max-width:980px;margin:12px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.card{background:#1f2937;border-radius:12px;padding:12px;font-size:13px}.card b{font-size:15px}
-.badge{float:right;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:700;background:#22c55e;color:#052e16}
-</style></head><body>
-<h1>🏢 跨 AI 團隊辦公室</h1><div class="sub">老闆：周周京儒｜工作中打電腦，休息時走去聊天放鬆｜額度每日更新</div>
-<div id="office">
-<div class="wall"></div><div class="win" style="left:5%"></div><div class="win" style="left:24%"></div>
-<div class="board"><b>IDEAS 白板</b> 待認領／進行中／檢查中／過了<br><span class="note" style="background:#fde047"></span><span class="note" style="background:#93c5fd"></span><span class="note" style="background:#93c5fd"></span><span class="note" style="background:#f9a8d4"></span></div>
-<div class="room" style="left:2%;top:24%;width:30%;height:34%;background:rgba(34,197,94,.14)"><span class="rlabel">PM 室</span></div>
-<div class="room" style="left:35%;top:24%;width:30%;height:34%;background:rgba(59,130,246,.14)"><span class="rlabel">執行區</span></div>
-<div class="room" style="right:2%;top:24%;width:30%;height:34%;background:rgba(249,115,22,.14)"><span class="rlabel">研究室</span></div>
-<div class="room" style="left:2%;bottom:3%;width:46%;height:34%;background:rgba(168,85,247,.14)"><span class="rlabel">查核區</span></div>
-<div class="room" style="right:2%;bottom:3%;width:46%;height:34%;background:rgba(236,72,153,.14)"><span class="rlabel">休息聊天區</span></div>
-<span class="plant" style="left:1%;bottom:2%">🪴</span><span class="plant" style="right:1%;top:20%">🪴</span>
-<span class="sofa" style="right:8%;bottom:8%">🛋️</span><span style="position:absolute;right:22%;bottom:6%;font-size:28px">☕</span>
-<div id="chars"></div>
-</div>
-<div class="legend" id="legend"></div>
+body{margin:0;background:#111827;font-family:"Microsoft JhengHei",system-ui,sans-serif;color:#fff;padding:12px}
+h1{font-size:19px;margin:2px 0}.sub{color:#94a3b8;font-size:12px;margin-bottom:10px}
+#wrap{max-width:1000px;margin:auto}canvas{width:100%;image-rendering:pixelated;border:5px solid #3f2a1d;border-radius:8px;background:#222}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.card{background:#1f2937;border-radius:10px;padding:11px;font-size:13px}.badge{float:right;background:#22c55e;color:#052e16;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700}
+</style></head><body><div id="wrap">
+<h1>🏢 跨 AI 團隊像素辦公室</h1><div class="sub">老闆：周周京儒｜工作中打電腦，休息走去聊天放鬆｜額度每日更新</div>
+<canvas id="cv" width="480" height="300"></canvas><div class="legend" id="legend"></div></div>
 <script>
+const cv=document.getElementById("cv"),x=cv.getContext("2d");x.imageSmoothingEnabled=false;
 const members=[
- {name:"Muse（小的）",role:"PM / 調度",emoji:"🐴",task:"拆任務派工中",used:null,status:"可接工作",checked:"12-18 10:58",desk:[12,38],rest:[72,72]},
- {name:"ChatGPT",role:"執行",emoji:"🤖",task:"等派工單",used:null,status:"可接工作",checked:"12-18 11:25",desk:[45,38],rest:[80,72]},
- {name:"Grok",role:"研究 / 圖片",emoji:"🚀",task:"等研究任務",used:null,status:"可接工作",checked:"12-18 10:40",desk:[78,38],rest:[76,80]},
- {name:"Gemini",role:"查核 / 備援",emoji:"♊",task:"等查核任務",used:null,status:"可接工作",checked:"12-18 10:57",desk:[18,72],rest:[84,80]}];
-const office=document.getElementById("office"),chars=document.getElementById("chars");
-members.forEach((m,i)=>{
- const d=document.createElement("div");d.className="desk";d.style.left=m.desk[0]+"%";d.style.top=(m.desk[1]+9)+"%";
- d.innerHTML='<div class="pc">&gt; working_</div>';office.appendChild(d);
- const c=document.createElement("div");c.className="char working";c.id="c"+i;
- c.innerHTML=`<div class="bubble">${m.task}</div><span class="face">${m.emoji}</span><span class="tag">${m.name}</span>`;
- c.style.left=m.desk[0]+"%";c.style.top=m.desk[1]+"%";chars.appendChild(c);m.el=c;m.atDesk=true;
-});
-function cycle(){
- members.forEach((m,i)=>{
-  const resting=m.used!==null&&m.used>80;
-  const goRest=resting||(m.atDesk&&Math.random()<0.35);
-  const target=goRest?m.rest:m.desk;
-  m.el.className="char walking";
-  m.el.querySelector(".bubble").textContent=goRest?"休息一下～":"回座位工作";
-  m.el.style.left=target[0]+"%";m.el.style.top=target[1]+"%";m.atDesk=!goRest;
-  setTimeout(()=>{m.el.className="char "+(goRest?"chatting":"working");
-   m.el.querySelector(".bubble").textContent=goRest?["聊聊剛才的任務","咖啡好喝 ☕","放鬆一下"][i%3]:m.task;},2500);
- });
+ {name:"Muse 小的",role:"PM / 調度",task:"拆任務派工",used:null,status:"可接工作",checked:"12-18 10:58",skin:"#ffd9b3",hair:"#f59e0b",shirt:"#2563eb",desk:[62,92],rest:[356,218]},
+ {name:"ChatGPT",role:"執行",task:"等派工單",used:null,status:"可接工作",checked:"12-18 11:25",skin:"#c7f9cc",hair:"#16a34a",shirt:"#059669",desk:[196,92],rest:[392,218]},
+ {name:"Grok",role:"研究 / 圖片",task:"等研究任務",used:null,status:"可接工作",checked:"12-18 10:40",skin:"#fde2e4",hair:"#111827",shirt:"#dc2626",desk:[330,92],rest:[374,244]},
+ {name:"Gemini",role:"查核 / 備援",task:"等查核任務",used:null,status:"可接工作",checked:"12-18 10:57",skin:"#e0e7ff",hair:"#7c3aed",shirt:"#7c3aed",desk:[84,208],rest:[410,244]}];
+members.forEach(m=>{m.px=m.desk[0];m.py=m.desk[1];m.tx=m.px;m.ty=m.py;m.state="work";m.timer=120+Math.random()*240;m.frame=0});
+function R(a,b,w,h,c){x.fillStyle=c;x.fillRect(a,b,w,h)}
+function text(t,a,b,c="#fff",s=9,align="left"){x.fillStyle=c;x.font="bold "+s+"px 'Microsoft JhengHei',sans-serif";x.textAlign=align;x.fillText(t,a,b)}
+function room(a,b,w,h,c,label){R(a,b,w,h,c);x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=2;x.strokeRect(a,b,w,h);
+ for(let i=a+8;i<a+w;i+=16){R(i,b+4,1,h-8,"rgba(255,255,255,.06)")}
+ R(a+5,b+h-15,52,11,"#3f2a1d");text(label,a+10,b+h-6,"#fff",8)}
+function desk(a,b){R(a-24,b+18,58,12,"#8b5a2b");R(a-24,b+28,6,14,"#6b4423");R(a+28,b+28,6,14,"#6b4423");
+ R(a-10,b-2,26,18,"#111827");R(a-7,b+1,20,12,"#0f766e");text(">_",a-4,b+10,"#4ade80",8);R(a+18,b+12,8,6,"#facc15")}
+function plant(a,b){R(a,b+12,12,10,"#b45309");R(a+2,b,8,14,"#16a34a");R(a-3,b+5,18,7,"#22c55e")}
+function char(m,t){
+ const bob=m.state==="work"?Math.sin(t/90+m.px)*1.5:Math.abs(Math.sin(t/130+m.px))*2;
+ const a=Math.round(m.px),b=Math.round(m.py+bob);
+ R(a-8,b+22,16,4,"rgba(0,0,0,.3)");
+ R(a-6,b+12,5,11,"#1e3a8a");R(a+2,b+12,5,11,"#1e3a8a");
+ R(a-8,b+2,17,12,m.shirt);
+ const arm=m.state==="work"?Math.sin(t/70)*2:Math.sin(t/160)*3;
+ R(a-12,b+4+arm,5,9,m.shirt);R(a+8,b+4-arm,5,9,m.shirt);
+ R(a-7,b-12,15,14,m.skin);R(a-8,b-15,17,7,m.hair);R(a-8,b-9,3,8,m.hair);
+ R(a-3,b-6,2,2,"#111");R(a+3,b-6,2,2,"#111");R(a-1,b-2,4,1,"#b45309");
+ const label=m.state==="work"?m.task:(m.state==="walk"?"走去休息～":"聊天放鬆 ☕");
+ x.font="bold 8px 'Microsoft JhengHei',sans-serif";const w=x.measureText(label).width+10;
+ R(a-w/2,b-34,w,13,"#fff");x.strokeStyle="#334155";x.strokeRect(a-w/2,b-34,w,13);
+ text(label,a,b-24,"#111827",8,"center");
+ R(a-24,b+27,48,11,"#1d4ed8");text(m.name,a,b+35,"#fff",8,"center");
 }
-setInterval(cycle,7000);
+function draw(t){
+ R(0,0,480,300,"#2b2118");R(8,8,464,284,"#4b3a2a");
+ R(8,8,464,52,"#6b7280");
+ [28,118].forEach(a=>{R(a,14,58,38,"#312e81");R(a+4,18,50,30,"#7c3aed");for(let i=0;i<14;i++)R(a+6+(i*13)%46,20+(i*7)%24,2,2,"#fff");R(a+27,14,3,38,"#e5e7eb")});
+ R(205,14,54,38,"#374151");text("IDEAS",232,38,"#f472b6",13,"center");
+ R(300,12,164,46,"#f8fafc");text("白板：拆好的小任務",306,23,"#334155",8);
+ ["#fde047","#93c5fd","#93c5fd","#f9a8d4"].forEach((c,i)=>R(308+i*38,30,28,18,c));
+ room(14,66,140,104,"#365314","PM 室");room(162,66,140,104,"#1e3a5f","執行區");room(310,66,156,104,"#5b2a1a","研究室");
+ room(14,178,216,108,"#3b2a5a","查核區");room(238,178,228,108,"#4a2545","休息聊天區");
+ members.forEach(m=>desk(m.desk[0],m.desk[1]));
+ R(330,238,76,24,"#9d174d");R(330,228,76,14,"#be185d");text("☕",424,252,"#fff",16);
+ plant(20,150);plant(438,150);plant(214,262);plant(20,262);
+ R(150,226,18,42,"#111827");R(174,226,18,42,"#111827");[0,1,2].forEach(i=>{R(154,232+i*12,3,3,"#4ade80");R(178,232+i*12,3,3,"#facc15")});
+ members.forEach(m=>{
+  m.timer--;
+  if(m.timer<=0){
+   const rest=m.used!==null&&m.used>80;
+   if(m.state==="work"&&(rest||Math.random()<.55)){m.state="walk";m.tx=m.rest[0];m.ty=m.rest[1]}
+   else if(m.state!=="work"&&!rest){m.state="walk";m.tx=m.desk[0];m.ty=m.desk[1]}
+   m.timer=260+Math.random()*320;
+  }
+  if(m.state==="walk"){
+   const dx=m.tx-m.px,dy=m.ty-m.py,d=Math.hypot(dx,dy);
+   if(d<2){m.state=(m.tx===m.desk[0]&&m.ty===m.desk[1])?"work":"chat"}
+   else{m.px+=dx/d*1.1;m.py+=dy/d*1.1}
+  }
+  char(m,t);
+ });
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
 document.getElementById("legend").innerHTML=members.map(m=>
- `<div class="card"><span class="badge">${m.status}</span><b>${m.emoji} ${m.name}</b><br>${m.role}<br>週已用：${m.used===null?"無法查核":m.used+"%"}<br>查核：${m.checked} Asia/Taipei</div>`).join("");
+ `<div class="card"><span class="badge">${m.status}</span><b>${m.name}</b><br>${m.role}｜${m.task}<br>週已用：${m.used===null?"無法查核":m.used+"%"}<br>查核：${m.checked} Asia/Taipei</div>`).join("");
 </script></body></html>
